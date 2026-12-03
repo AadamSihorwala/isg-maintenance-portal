@@ -7,104 +7,126 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body { background-color: #f4f6f9; color: #1e293b; padding-bottom: 50px; }
-    
-    header { 
-      background: linear-gradient(135deg, #0b1d3a 0%, #1e3a8a 100%); 
-      color: #ffffff; 
-      padding: 20px 40px; 
-      display: flex; 
-      align-items: center; 
-      justify-content: space-between; 
+
+    header {
+      background: linear-gradient(135deg, #0b1d3a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       box-shadow: 0 4px 12px rgba(0,0,0,0.12);
       border-bottom: 4px solid #d97706;
     }
-    
+
     .logo-container { display: flex; align-items: center; gap: 18px; }
-    .school-logo { width: 58px; height: 58px; object-fit: contain; background: white; border-radius: 50%; padding: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+
+    .logo-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .school-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
     .brand-text h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.5px; }
     .brand-text p { font-size: 0.85rem; color: #cbd5e1; margin-top: 3px; font-weight: 400; }
-    
-    .admin-link { 
-      color: #f8fafc; 
-      text-decoration: none; 
-      font-size: 0.85rem; 
-      font-weight: 600; 
-      border: 1px solid rgba(255,255,255,0.3); 
-      padding: 8px 16px; 
-      border-radius: 6px; 
+
+    .admin-link {
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 16px;
+      border-radius: 6px;
       transition: all 0.2s ease;
       background: rgba(255,255,255,0.05);
     }
     .admin-link:hover { background: rgba(255,255,255,0.15); border-color: #ffffff; }
 
     .container { max-width: 640px; margin: 45px auto; padding: 0 20px; }
-    
-    .card { 
-      background: #ffffff; 
-      border-radius: 12px; 
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01); 
-      padding: 35px 40px; 
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+      padding: 35px 40px;
       border: 1px solid #e2e8f0;
-      border-top: 5px solid #1e3a8a; 
+      border-top: 5px solid #1e3a8a;
     }
-    
+
     .card-header { margin-bottom: 28px; border-bottom: 1px solid #f1f5f9; padding-bottom: 16px; }
     h2 { font-size: 1.5rem; color: #0f172a; font-weight: 700; }
     p.subtitle { font-size: 0.9rem; color: #64748b; margin-top: 6px; }
-    
+
     .form-group { margin-bottom: 24px; }
     label { display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.6px; }
-    
-    input[type="text"], select, textarea { 
-      width: 100%; 
-      padding: 13px 15px; 
-      border: 1.5px solid #cbd5e1; 
-      border-radius: 8px; 
-      font-size: 0.95rem; 
-      color: #1e293b; 
-      transition: all 0.2s; 
-      background: #f8fafc; 
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #1e293b;
+      transition: all 0.2s;
+      background: #f8fafc;
     }
-    input[type="text"]:focus, select:focus, textarea:focus { 
-      border-color: #1e3a8a; 
-      outline: none; 
-      background: #ffffff; 
-      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1); 
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: #1e3a8a;
+      outline: none;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
     }
-    
+
     .urgency-group { display: flex; gap: 15px; margin-top: 6px; }
-    .urgency-option { 
-      flex: 1; 
-      display: flex; 
-      align-items: center; 
-      justify-content: center; 
-      padding: 12px; 
-      border: 1.5px solid #cbd5e1; 
-      border-radius: 8px; 
-      cursor: pointer; 
-      font-size: 0.9rem; 
-      font-weight: 600; 
-      background: #f8fafc; 
-      transition: all 0.2s; 
+    .urgency-option {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #f8fafc;
+      transition: all 0.2s;
       color: #475569;
     }
     .urgency-option input { margin-right: 10px; accent-color: #1e3a8a; }
     .urgency-option:hover { background: #f1f5f9; }
     .urgency-option.urgent-style { border-color: #fca5a5; color: #991b1b; }
     .urgency-option.urgent-style input { accent-color: #dc2626; }
-    
-    button[type="submit"] { 
-      width: 100%; 
-      background: #1e3a8a; 
-      color: white; 
-      padding: 15px; 
-      border: none; 
-      border-radius: 8px; 
-      font-size: 1rem; 
-      font-weight: 600; 
-      cursor: pointer; 
-      transition: background 0.2s; 
-      margin-top: 10px; 
+
+    button[type="submit"] {
+      width: 100%;
+      background: #1e3a8a;
+      color: white;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 10px;
       box-shadow: 0 4px 6px -1px rgba(30, 58, 138, 0.2);
     }
     button[type="submit"]:hover { background: #1e40af; }
@@ -114,7 +136,18 @@
 
   <header>
     <div class="logo-container">
-      <img src="https://upload.wikimedia.org/wikipedia/en/8/8e/Indian_School_Al_Ghubra_logo.png" alt="ISG Logo" class="school-logo" onerror="this.style.display='none'">
+      <div class="logo-circle" title="Indian School Al Ghubra">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/en/8/8e/Indian_School_Al_Ghubra_logo.png"
+          alt="Indian School Al Ghubra Logo"
+          class="school-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <svg style="display:none; width:100%; height:100%;" viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="29" fill="#0b1d3a" stroke="#d97706" stroke-width="2" />
+          <text x="30" y="35" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700" font-family="Inter, sans-serif">ISG</text>
+        </svg>
+      </div>
       <div class="brand-text">
         <h1>Indian School Al Ghubra</h1>
         <p>Official Facility & Service Portal</p>
@@ -131,7 +164,7 @@
         <h2>Submit Maintenance Request</h2>
         <p class="subtitle">Please provide accurate information for quick facility assistance.</p>
       </div>
-      
+
       <form id="issueForm">
         <div class="form-group">
           <label for="teacherName">Teacher Name</label>
@@ -139,95 +172,4 @@
         </div>
 
         <div class="form-group">
-          <label for="locationInfo">Class & Section / Area</label>
-          <input type="text" id="locationInfo" placeholder="e.g., 11E, Auditorium, Computer Lab, Staff Room..." required>
-        </div>
-
-        <div class="form-group">
-          <label for="issueCategory">Issue Category</label>
-          <select id="issueCategory" required>
-            <option value="" disabled selected>Select issue category...</option>
-            <option value="Wi-Fi / Internet">Wi-Fi / Internet</option>
-            <option value="Computer / Lab PC">Computer / Lab PC</option>
-            <option value="Cables / Wiring">Cables / Wiring</option>
-            <option value="Smart Board / Projector">Smart Board / Projector</option>
-            <option value="AC / Climate Control">AC / Climate Control</option>
-            <option value="Lighting / Electrical">Lighting / Electrical</option>
-            <option value="Furniture / Fixtures">Furniture / Fixtures</option>
-            <option value="Doors / Locks / Windows">Doors / Locks / Windows</option>
-            <option value="Water Cooler / Dispenser">Water Cooler / Dispenser</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label>Urgency Level</label>
-          <div class="urgency-group">
-            <label class="urgency-option">
-              <input type="radio" name="urgency" value="Non-Urgent" id="urgencyNonUrgent" checked> Non-Urgent
-            </label>
-            <label class="urgency-option urgent-style">
-              <input type="radio" name="urgency" value="Urgent"> Urgent
-            </label>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="issueDetails">Issue Details / Description</label>
-          <textarea id="issueDetails" rows="4" placeholder="Describe the physical location or problem specifics..."></textarea>
-        </div>
-
-        <button type="submit">Submit Request to Office</button>
-      </form>
-    </div>
-  </div>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyC1IAAsUEyOP17scNJHJZckVx4FClXU_9w",
-      authDomain: "isg-maintenance.firebaseapp.com",
-      databaseURL: "https://isg-maintenance-default-rtdb.firebaseio.com",
-      projectId: "isg-maintenance",
-      storageBucket: "isg-maintenance.firebasestorage.app",
-      messagingSenderId: "529346188266",
-      appId: "1:529346188266:web:a7c57a306c6312cc3e5893"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-
-    const issueForm = document.getElementById('issueForm');
-    
-    issueForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      const teacherName = document.getElementById('teacherName').value.trim();
-      const locationInfo = document.getElementById('locationInfo').value.trim();
-
-      const newTicket = {
-        teacherName: teacherName,
-        location: locationInfo,
-        teacher: `${teacherName} (${locationInfo})`,
-        category: document.getElementById('issueCategory').value,
-        urgency: document.querySelector('input[name="urgency"]:checked').value,
-        details: document.getElementById('issueDetails').value.trim() || "No additional comments provided.",
-        status: "Pending",
-        timestamp: Date.now()
-      };
-
-      push(ref(db, 'tickets/'), newTicket)
-        .then(() => {
-          alert("Request successfully submitted to the office!");
-          issueForm.reset();
-          document.getElementById('urgencyNonUrgent').checked = true;
-        })
-        .catch((error) => {
-          alert("Error submitting request: " + error.message);
-        });
-    });
-  </script>
-</body>
-</html>
+          <label for="locationInfo">Class
