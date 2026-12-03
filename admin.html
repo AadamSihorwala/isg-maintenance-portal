@@ -3,217 +3,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ISG Office - Maintenance Dashboard</title>
+  <title>ISG Office - Maintenance Management</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background-color: #eef2f7; color: #2c3e50; padding-bottom: 40px; }
-    header { background-color: #0d233a; color: #ffffff; padding: 16px 30px; display: flex; align-items: center; justify-content: space-between; border-bottom: 4px solid #1a3a5c; }
-    .brand { display: flex; align-items: center; gap: 15px; }
-    .school-logo { width: 48px; height: 48px; object-fit: cover; background: white; border-radius: 50%; border: 2px solid #ffffff; }
-    .brand-text h1 { font-size: 1.15rem; font-weight: 700; }
-    .brand-text p { font-size: 0.8rem; color: #92b0d5; }
-    .container { max-width: 1000px; margin: 25px auto; padding: 0 15px; }
-    .summary-bar { display: flex; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; margin-bottom: 20px; overflow: hidden; }
-    .summary-box { flex: 1; padding: 12px 15px; border-right: 1px solid #cbd5e1; display: flex; align-items: center; justify-content: space-between; }
-    .summary-box:last-child { border-right: none; }
-    .summary-label { font-size: 0.8rem; font-weight: 600; color: #64748b; text-transform: uppercase; }
-    .summary-count { font-size: 1.25rem; font-weight: 700; color: #0f172a; }
-    .summary-box.urgent-box { background: #fef2f2; }
-    .summary-box.urgent-box .summary-count { color: #dc2626; }
-    .dashboard-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; gap: 10px; flex-wrap: wrap; }
-    .filter-group { display: flex; gap: 5px; }
-    .filter-btn { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 6px 12px; font-size: 0.8rem; font-weight: 600; border-radius: 4px; cursor: pointer; color: #475569; }
-    .filter-btn.active { background-color: #0d233a; color: white; border-color: #0d233a; }
-    .search-input { padding: 6px 10px; font-size: 0.85rem; border: 1px solid #cbd5e1; border-radius: 4px; width: 220px; }
-    .ticket-list { display: flex; flex-direction: column; gap: 12px; }
-    .ticket-item { border: 1px solid #e2e8f0; border-left: 4px solid #94a3b8; border-radius: 4px; padding: 14px; background: #ffffff; }
-    .ticket-item.urgent { border-left-color: #dc2626; background: #fffbfb; }
-    .ticket-item.resolved { border-left-color: #16a34a; opacity: 0.85; }
-    .ticket-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-    .ticket-title { font-weight: 700; font-size: 0.95rem; color: #1e293b; }
-    .ticket-teacher { font-size: 0.85rem; color: #64748b; margin-top: 2px; }
-    .status-badge { font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 3px; text-transform: uppercase; }
-    .badge-regular { background: #e0f2fe; color: #075985; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background-color: #f4f6f9; color: #1e293b; padding-bottom: 50px; }
+    
+    header { 
+      background: linear-gradient(135deg, #0b1d3a 0%, #0f172a 100%); 
+      color: #ffffff; 
+      padding: 20px 40px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      border-bottom: 4px solid #d97706;
+    }
+    
+    .logo-container { display: flex; align-items: center; gap: 18px; }
+    .school-logo { width: 58px; height: 58px; object-fit: contain; background: white; border-radius: 50%; padding: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+    .brand-text h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.5px; }
+    .brand-text p { font-size: 0.85rem; color: #cbd5e1; margin-top: 3px; font-weight: 400; }
+    
+    .portal-link { 
+      color: #f8fafc; 
+      text-decoration: none; 
+      font-size: 0.85rem; 
+      font-weight: 600; 
+      border: 1px solid rgba(255,255,255,0.3); 
+      padding: 8px 16px; 
+      border-radius: 6px; 
+      transition: all 0.2s ease;
+      background: rgba(255,255,255,0.05);
+    }
+    .portal-link:hover { background: rgba(255,255,255,0.15); border-color: #ffffff; }
+
+    .container { max-width: 1150px; margin: 40px auto; padding: 0 20px; }
+    
+    .dashboard-card { 
+      background: #ffffff; 
+      border-radius: 12px; 
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); 
+      padding: 30px; 
+      border: 1px solid #e2e8f0;
+      border-top: 5px solid #0f172a; 
+    }
+    
+    .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px; }
+    h2 { font-size: 1.4rem; color: #0f172a; font-weight: 700; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th { background: #f8fafc; color: #475569; text-transform: uppercase; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px; padding: 14px; text-align: left; border-bottom: 2px solid #e2e8f0; }
+    td { padding: 14px; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; color: #334155; }
+    tr:hover { background: #f8fafc; }
+
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; display: inline-block; }
     .badge-urgent { background: #fee2e2; color: #991b1b; }
+    .badge-nonurgent { background: #e0f2fe; color: #075985; }
     .badge-pending { background: #fef3c7; color: #92400e; }
-    .badge-progress { background: #e0e7ff; color: #3730a3; }
     .badge-resolved { background: #dcfce7; color: #166534; }
-    .ticket-desc { font-size: 0.88rem; color: #334155; margin: 8px 0; line-height: 1.4; }
-    .ticket-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 8px; border-top: 1px solid #f1f5f9; }
-    .status-controls button { background: #f8fafc; border: 1px solid #cbd5e1; padding: 4px 8px; font-size: 0.75rem; font-weight: 600; border-radius: 3px; cursor: pointer; margin-left: 4px; color: #334155; }
-    .status-controls button:hover { background: #e2e8f0; }
-    .empty-state { text-align: center; padding: 40px; color: #64748b; font-size: 0.9rem; background: white; border-radius: 6px; }
+
+    .btn-action { padding: 6px 12px; border: none; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-complete { background: #16a34a; color: white; margin-right: 5px; }
+    .btn-complete:hover { background: #15803d; }
+    .btn-delete { background: #dc2626; color: white; }
+    .btn-delete:hover { background: #b91c1c; }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="brand">
-    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><circle cx='24' cy='24' r='24' fill='%230d233a'/></svg>" alt="ISG Logo" class="school-logo">
-    <div class="brand-text">
-      <h1>Indian School Al Ghubra</h1>
-      <p>Office Maintenance Dashboard (Restricted)</p>
+  <header>
+    <div class="logo-container">
+      <img src="https://upload.wikimedia.org/wikipedia/en/8/8e/Indian_School_Al_Ghubra_logo.png" alt="ISG Logo" class="school-logo" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <h1>Indian School Al Ghubra</h1>
+        <p>Main Office Administration Portal</p>
+      </div>
+    </div>
+    <div>
+      <a href="index.html" class="portal-link">Teacher Portal</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="dashboard-card">
+      <div class="dash-header">
+        <h2>Maintenance Tickets Registry</h2>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Teacher Name</th>
+            <th>Class / Area</th>
+            <th>Category</th>
+            <th>Urgency</th>
+            <th>Details</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ticketTableBody">
+          <tr>
+            <td colspan="7" style="text-align: center; color: #94a3b8; padding: 25px;">Loading active maintenance requests...</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
-</header>
 
-<div class="container">
-  <div class="summary-bar">
-    <div class="summary-box">
-      <span class="summary-label">Total</span>
-      <span class="summary-count" id="countTotal">0</span>
-    </div>
-    <div class="summary-box urgent-box">
-      <span class="summary-label">Urgent</span>
-      <span class="summary-count" id="countUrgent">0</span>
-    </div>
-    <div class="summary-box">
-      <span class="summary-label">In Progress</span>
-      <span class="summary-count" id="countProgress">0</span>
-    </div>
-    <div class="summary-box">
-      <span class="summary-label">Resolved</span>
-      <span class="summary-count" id="countResolved">0</span>
-    </div>
-  </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-  <div class="dashboard-toolbar">
-    <div class="filter-group">
-      <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
-      <button class="filter-btn" onclick="setFilter('urgent', this)">Urgent</button>
-      <button class="filter-btn" onclick="setFilter('pending', this)">Pending</button>
-      <button class="filter-btn" onclick="setFilter('resolved', this)">Resolved</button>
-    </div>
-    <input type="text" id="searchBox" class="search-input" placeholder="Search complaints..." onkeyup="renderTickets()">
-  </div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyC1IAAsUEyOP17scNJHJZckVx4FClXU_9w",
+      authDomain: "isg-maintenance.firebaseapp.com",
+      databaseURL: "https://isg-maintenance-default-rtdb.firebaseio.com",
+      projectId: "isg-maintenance",
+      storageBucket: "isg-maintenance.firebasestorage.app",
+      messagingSenderId: "529346188266",
+      appId: "1:529346188266:web:a7c57a306c6312cc3e5893"
+    };
 
-  <div id="ticketContainer" class="ticket-list">
-    <div class="empty-state">Connecting to cloud database...</div>
-  </div>
-</div>
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import { getDatabase, ref, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    const ticketTableBody = document.getElementById('ticketTableBody');
+    const ticketsRef = ref(db, 'tickets/');
 
-  // PIN Protection prompt
-  const userPin = prompt("Enter Office Security PIN:");
-  if (userPin !== "1234") {
-    alert("Incorrect PIN. Access Denied.");
-    document.body.innerHTML = "<h2 style='text-align:center; margin-top:100px; color:#dc2626;'>Access Denied. Unauthorized Office Entry.</h2>";
-    throw new Error("Unauthorized");
-  }
+    onValue(ticketsRef, (snapshot) => {
+      ticketTableBody.innerHTML = '';
+      const data = snapshot.val();
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyC1IAAsuEYoPl7scNJHJzCKvx4FClXU_9w",
-    authDomain: "isg-maintenance.firebaseapp.com",
-    databaseURL: "https://isg-maintenance-default-rtdb.firebaseio.com",
-    projectId: "isg-maintenance",
-    storageBucket: "isg-maintenance.firebasestorage.app",
-    messagingSenderId: "529346188266",
-    appId: "1:529346188266:web:a7c57a306c6312cc3e5893",
-    measurementId: "G-RNVVLQZC7L"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
-
-  let globalTickets = [];
-  window.currentFilter = 'all';
-
-  const ticketsRef = ref(db, 'tickets/');
-  onValue(ticketsRef, (snapshot) => {
-    const data = snapshot.val();
-    globalTickets = [];
-    if (data) {
-      for (let id in data) {
-        globalTickets.push({ id, ...data[id] });
+      if (!data) {
+        ticketTableBody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #94a3b8; padding: 25px;">No active tickets found.</td></tr>';
+        return;
       }
-    }
-    updateCounts(globalTickets);
-    renderTickets();
-  });
 
-  window.setFilter = function(filter, element) {
-    window.currentFilter = filter;
-    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-    element.classList.add('active');
-    renderTickets();
-  };
+      Object.keys(data).forEach((key) => {
+        const ticket = data[key];
+        const tr = document.createElement('tr');
 
-  window.updateStatus = function(id, newStatus) {
-    update(ref(db, `tickets/${id}`), { status: newStatus });
-  };
+        const displayTeacher = ticket.teacherName || ticket.teacher || '—';
+        const displayLocation = ticket.location || '—';
 
-  window.deleteTicket = function(id) {
-    if (confirm("Delete this ticket permanently?")) {
-      remove(ref(db, `tickets/${id}`));
-    }
-  };
+        const urgencyBadge = ticket.urgency === 'Urgent' 
+          ? `<span class="badge badge-urgent">Urgent</span>` 
+          : `<span class="badge badge-nonurgent">Non-Urgent</span>`;
 
-  function updateCounts(tickets) {
-    document.getElementById('countTotal').innerText = tickets.length;
-    document.getElementById('countUrgent').innerText = tickets.filter(t => t.urgency === 'Urgent').length;
-    document.getElementById('countProgress').innerText = tickets.filter(t => t.status === 'In Progress').length;
-    document.getElementById('countResolved').innerText = tickets.filter(t => t.status === 'Resolved').length;
-  }
+        const statusBadge = ticket.status === 'Resolved' 
+          ? `<span class="badge badge-resolved">Resolved</span>` 
+          : `<span class="badge badge-pending">Pending</span>`;
 
-  window.renderTickets = function() {
-    const container = document.getElementById('ticketContainer');
-    const searchTerm = document.getElementById('searchBox').value.toLowerCase();
-    container.innerHTML = '';
-
-    let filtered = globalTickets.filter(t => {
-      let matchesFilter = 
-        window.currentFilter === 'all' ? true :
-        window.currentFilter === 'urgent' ? t.urgency === 'Urgent' :
-        window.currentFilter === 'pending' ? t.status === 'Pending' :
-        window.currentFilter === 'resolved' ? t.status === 'Resolved' : true;
-
-      let matchesSearch = (t.teacher || '').toLowerCase().includes(searchTerm) || 
-                          (t.category || '').toLowerCase().includes(searchTerm) || 
-                          (t.details || '').toLowerCase().includes(searchTerm);
-
-      return matchesFilter && matchesSearch;
+        tr.innerHTML = `
+          <td style="font-weight: 600;">${displayTeacher}</td>
+          <td>${displayLocation}</td>
+          <td>${ticket.category}</td>
+          <td>${urgencyBadge}</td>
+          <td>${ticket.details}</td>
+          <td>${statusBadge}</td>
+          <td>
+            <button class="btn-action btn-complete" onclick="markResolved('${key}')">Resolve</button>
+            <button class="btn-action btn-delete" onclick="deleteTicket('${key}')">Delete</button>
+          </td>
+        `;
+        ticketTableBody.appendChild(tr);
+      });
     });
 
-    if (filtered.length === 0) {
-      container.innerHTML = '<div class="empty-state">No matching complaints found in the cloud database.</div>';
-      return;
-    }
+    window.markResolved = function(id) {
+      update(ref(db, 'tickets/' + id), { status: 'Resolved' });
+    };
 
-    filtered.forEach(t => {
-      const item = document.createElement('div');
-      item.className = `ticket-item ${t.urgency === 'Urgent' ? 'urgent' : ''} ${t.status === 'Resolved' ? 'resolved' : ''}`;
-
-      let badgeStatusClass = 'badge-pending';
-      if (t.status === 'In Progress') badgeStatusClass = 'badge-progress';
-      if (t.status === 'Resolved') badgeStatusClass = 'badge-resolved';
-
-      item.innerHTML = `
-        <div class="ticket-header">
-          <div>
-            <div class="ticket-title">${t.category}</div>
-            <div class="ticket-teacher">${t.teacher}</div>
-          </div>
-          <div>
-            <span class="status-badge ${t.urgency === 'Urgent' ? 'badge-urgent' : 'badge-regular'}">${t.urgency}</span>
-            <span class="status-badge ${badgeStatusClass}">${t.status}</span>
-          </div>
-        </div>
-        <div class="ticket-desc">${t.details}</div>
-        <div class="ticket-footer">
-          <span style="font-size: 0.75rem; color: #64748b;">ID: #${t.id.slice(-4)}</span>
-          <div class="status-controls">
-            ${t.status !== 'In Progress' && t.status !== 'Resolved' ? `<button onclick="updateStatus('${t.id}', 'In Progress')">Mark In Progress</button>` : ''}
-            ${t.status !== 'Resolved' ? `<button onclick="updateStatus('${t.id}', 'Resolved')">Mark Resolved</button>` : ''}
-            <button onclick="deleteTicket('${t.id}')" style="color: #c5221f;">Delete</button>
-          </div>
-        </div>
-      `;
-      container.appendChild(item);
-    });
-  };
-</script>
+    window.deleteTicket = function(id) {
+      if (confirm('Are you sure you want to remove this ticket from records?')) {
+        remove(ref(db, 'tickets/' + id));
+      }
+    };
+  </script>
 </body>
 </html>
