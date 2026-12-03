@@ -64,4 +64,375 @@
     .login-card {
       background: #ffffff;
       border-radius: 12px;
-      box-shadow: 0 10px 2
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      padding: 35px;
+      border: 1px solid #e2e8f0;
+      border-top: 5px solid #d97706;
+      text-align: center;
+    }
+    .login-card h2 { font-size: 1.35rem; color: #0f172a; margin-bottom: 8px; }
+    .login-card p { font-size: 0.9rem; color: #64748b; margin-bottom: 24px; }
+    .login-card input[type="password"] {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+      background: #f8fafc;
+    }
+    .login-card input[type="password"]:focus {
+      border-color: #0b1d3a;
+      outline: none;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(11, 29, 58, 0.1);
+    }
+    .login-card button {
+      width: 100%;
+      background: #0b1d3a;
+      color: #ffffff;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .login-card button:hover { background: #1e3a8a; }
+    .error-msg { color: #dc2626; font-size: 0.85rem; font-weight: 600; margin-top: 12px; display: none; }
+
+    /* Dashboard */
+    .container { max-width: 1150px; margin: 40px auto; padding: 0 20px; display: none; }
+
+    .dashboard-card {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      padding: 30px;
+      border: 1px solid #e2e8f0;
+      border-top: 5px solid #0f172a;
+    }
+
+    .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px; }
+    h2 { font-size: 1.4rem; color: #0f172a; font-weight: 700; }
+
+    .btn-logout {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-logout:hover { background: #e2e8f0; }
+
+    /* Filter Tabs & Search Bar */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: #e2e8f0; color: #0f172a; }
+    .tab-btn.active {
+      background: #0b1d3a;
+      color: #ffffff;
+      border-color: #0b1d3a;
+    }
+
+    .search-box {
+      padding: 9px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      width: 280px;
+      max-width: 100%;
+      background: #f8fafc;
+      color: #1e293b;
+      transition: all 0.2s;
+    }
+    .search-box:focus {
+      border-color: #0b1d3a;
+      outline: none;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(11, 29, 58, 0.1);
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th { background: #f8fafc; color: #475569; text-transform: uppercase; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px; padding: 14px; text-align: left; border-bottom: 2px solid #e2e8f0; }
+    td { padding: 14px; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; color: #334155; }
+    tr:hover { background: #f8fafc; }
+
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; display: inline-block; }
+    .badge-urgent { background: #fee2e2; color: #991b1b; }
+    .badge-nonurgent { background: #e0f2fe; color: #075985; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-resolved { background: #dcfce7; color: #166534; }
+
+    .btn-action { padding: 6px 12px; border: none; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .btn-complete { background: #16a34a; color: white; margin-right: 5px; }
+    .btn-complete:hover { background: #15803d; }
+    .btn-delete { background: #dc2626; color: white; }
+    .btn-delete:hover { background: #b91c1c; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <div class="logo-circle" title="Indian School Al Ghubra">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/en/8/8e/Indian_School_Al_Ghubra_logo.png"
+          alt="Indian School Al Ghubra Logo"
+          class="school-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <svg style="display:none; width:100%; height:100%;" viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="29" fill="#0b1d3a" stroke="#d97706" stroke-width="2" />
+          <text x="30" y="35" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700" font-family="Inter, sans-serif">ISG</text>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Indian School Al Ghubra</h1>
+        <p>Main Office Administration Portal</p>
+      </div>
+    </div>
+    <div>
+      <a href="index.html" class="portal-link">Teacher Portal</a>
+    </div>
+  </header>
+
+  <!-- Password Login Box -->
+  <div class="login-container" id="loginGate">
+    <div class="login-card">
+      <h2>Office Staff Verification</h2>
+      <p>Enter the administration password to view and manage maintenance tickets.</p>
+      <form id="loginForm">
+        <input type="password" id="adminPassword" placeholder="Enter office password..." required>
+        <button type="submit">Unlock Dashboard</button>
+      </form>
+      <div class="error-msg" id="loginError">Incorrect password. Please try again.</div>
+    </div>
+  </div>
+
+  <!-- Protected Admin Dashboard -->
+  <div class="container" id="dashboardContainer">
+    <div class="dashboard-card">
+      <div class="dash-header">
+        <h2>Maintenance Tickets Registry</h2>
+        <button class="btn-logout" id="logoutBtn">Lock Portal</button>
+      </div>
+
+      <!-- Filter Tabs & Search Bar -->
+      <div class="controls-bar">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="tab-btn active" data-filter="all">All Requests (<span id="countAll">0</span>)</button>
+          <button class="tab-btn" data-filter="pending">Pending (<span id="countPending">0</span>)</button>
+          <button class="tab-btn" data-filter="urgent">Urgent (<span id="countUrgent">0</span>)</button>
+          <button class="tab-btn" data-filter="resolved">Resolved (<span id="countResolved">0</span>)</button>
+        </div>
+        <input type="text" id="searchInput" class="search-box" placeholder="Search teacher, class, category, details...">
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Teacher Name</th>
+            <th>Class / Area</th>
+            <th>Category</th>
+            <th>Urgency</th>
+            <th>Details</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ticketTableBody">
+          <tr>
+            <td colspan="7" style="text-align: center; color: #94a3b8; padding: 25px;">Loading active maintenance requests...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, onValue, update, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+    const ADMIN_PASSWORD = "1234";
+
+    const loginGate = document.getElementById('loginGate');
+    const dashboardContainer = document.getElementById('dashboardContainer');
+    const loginForm = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    function unlockDashboard() {
+      loginGate.style.display = 'none';
+      dashboardContainer.style.display = 'block';
+      sessionStorage.setItem('isgAdminAuth', 'true');
+    }
+
+    if (sessionStorage.getItem('isgAdminAuth') === 'true') {
+      unlockDashboard();
+    }
+
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const entered = document.getElementById('adminPassword').value;
+      if (entered === ADMIN_PASSWORD) {
+        loginError.style.display = 'none';
+        unlockDashboard();
+      } else {
+        loginError.style.display = 'block';
+        document.getElementById('adminPassword').value = '';
+      }
+    });
+
+    logoutBtn.addEventListener('click', function() {
+      sessionStorage.removeItem('isgAdminAuth');
+      dashboardContainer.style.display = 'none';
+      loginGate.style.display = 'block';
+      document.getElementById('adminPassword').value = '';
+    });
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC1IAAsUEyOP17scNJHJZckVx4FClXU_9w",
+      authDomain: "isg-maintenance.firebaseapp.com",
+      databaseURL: "https://isg-maintenance-default-rtdb.firebaseio.com",
+      projectId: "isg-maintenance",
+      storageBucket: "isg-maintenance.firebasestorage.app",
+      messagingSenderId: "529346188266",
+      appId: "1:529346188266:web:a7c57a306c6312cc3e5893"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const ticketTableBody = document.getElementById('ticketTableBody');
+    const searchInput = document.getElementById('searchInput');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+
+    let allTickets = [];
+    let currentFilter = 'all';
+
+    function renderTickets() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = allTickets.filter((ticket) => {
+        if (currentFilter === 'pending' && ticket.status !== 'Pending') return false;
+        if (currentFilter === 'urgent' && ticket.urgency !== 'Urgent') return false;
+        if (currentFilter === 'resolved' && ticket.status !== 'Resolved') return false;
+
+        if (!query) return true;
+
+        const teacher = (ticket.teacherName || ticket.teacher || '').toLowerCase();
+        const location = (ticket.location || '').toLowerCase();
+        const category = (ticket.category || '').toLowerCase();
+        const details = (ticket.details || '').toLowerCase();
+
+        return (
+          teacher.includes(query) ||
+          location.includes(query) ||
+          category.includes(query) ||
+          details.includes(query)
+        );
+      });
+
+      ticketTableBody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        ticketTableBody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #94a3b8; padding: 25px;">No matching tickets found.</td></tr>';
+        return;
+      }
+
+      filtered.forEach((ticket) => {
+        const tr = document.createElement('tr');
+        const displayTeacher = ticket.teacherName || ticket.teacher || '—';
+        const displayLocation = ticket.location || '—';
+
+        const urgencyBadge = ticket.urgency === 'Urgent'
+          ? `<span class="badge badge-urgent">Urgent</span>`
+          : `<span class="badge badge-nonurgent">Non-Urgent</span>`;
+
+        const statusBadge = ticket.status === 'Resolved'
+          ? `<span class="badge badge-resolved">Resolved</span>`
+          : `<span class="badge badge-pending">Pending</span>`;
+
+        tr.innerHTML = `
+          <td style="font-weight: 600;">${displayTeacher}</td>
+          <td>${displayLocation}</td>
+          <td>${ticket.category}</td>
+          <td>${urgencyBadge}</td>
+          <td>${ticket.details}</td>
+          <td>${statusBadge}</td>
+          <td>
+            <button class="btn-action btn-complete" onclick="markResolved('${ticket.id}')">Resolve</button>
+            <button class="btn-action btn-delete" onclick="deleteTicket('${ticket.id}')">Delete</button>
+          </td>
+        `;
+        ticketTableBody.appendChild(tr);
+      });
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderTickets();
+      });
+    });
+
+    searchInput.addEventListener('input', renderTickets);
+
+    const ticketsRef = ref(db, 'tickets/');
+    onValue(ticketsRef, (snapshot) => {
+      const data = snapshot.val();
+      allTickets = [];
+
+      if (data) {
+        Object.keys(data).forEach((key) => {
+          allTickets.push({ id: key, ...data[key] });
+        });
+        allTickets.reverse();
+      }
+
+      document.getElementById('countAll').textContent = allTickets.length;
+      document.getElementById('countPending').textContent = allTickets.filter(t => t.status === 'Pending').length;
+      document.getElementById('countUrgent').textContent = allTickets.filter(t => t.urgency === 'Urgent').length;
+      document.getElementById('countResolved').textContent = allTickets.filter(t => t.status === 'Resolved').length;
+
+      renderTickets();
+    });
+
+    window.markResolved = function(id) {
+      update(ref(db, 'tickets/' + id), { status: 'Resolved' });
+    };
+
+    window.deleteTicket = function(id) {
+      if (confirm('Are you sure you want to remove this ticket from records?')) {
+        remove(ref(db, 'tickets/' + id));
+      }
+    };
+  </script>
+</body>
+</html>
