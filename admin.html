@@ -7,47 +7,69 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body { background-color: #f4f6f9; color: #1e293b; padding-bottom: 50px; }
-    
-    header { 
-      background: linear-gradient(135deg, #0b1d3a 0%, #0f172a 100%); 
-      color: #ffffff; 
-      padding: 20px 40px; 
-      display: flex; 
-      align-items: center; 
-      justify-content: space-between; 
+
+    header {
+      background: linear-gradient(135deg, #0b1d3a 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       box-shadow: 0 4px 12px rgba(0,0,0,0.12);
       border-bottom: 4px solid #d97706;
     }
-    
+
     .logo-container { display: flex; align-items: center; gap: 18px; }
-    .school-logo { width: 58px; height: 58px; object-fit: contain; background: white; border-radius: 50%; padding: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+
+    .logo-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #f59e0b;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .school-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
     .brand-text h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.5px; }
     .brand-text p { font-size: 0.85rem; color: #cbd5e1; margin-top: 3px; font-weight: 400; }
-    
-    .portal-link { 
-      color: #f8fafc; 
-      text-decoration: none; 
-      font-size: 0.85rem; 
-      font-weight: 600; 
-      border: 1px solid rgba(255,255,255,0.3); 
-      padding: 8px 16px; 
-      border-radius: 6px; 
+
+    .portal-link {
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 16px;
+      border-radius: 6px;
       transition: all 0.2s ease;
       background: rgba(255,255,255,0.05);
     }
     .portal-link:hover { background: rgba(255,255,255,0.15); border-color: #ffffff; }
 
     .container { max-width: 1150px; margin: 40px auto; padding: 0 20px; }
-    
-    .dashboard-card { 
-      background: #ffffff; 
-      border-radius: 12px; 
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); 
-      padding: 30px; 
+
+    .dashboard-card {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      padding: 30px;
       border: 1px solid #e2e8f0;
-      border-top: 5px solid #0f172a; 
+      border-top: 5px solid #0f172a;
     }
-    
+
     .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #f1f5f9; padding-bottom: 15px; }
     h2 { font-size: 1.4rem; color: #0f172a; font-weight: 700; }
 
@@ -73,7 +95,18 @@
 
   <header>
     <div class="logo-container">
-      <img src="https://upload.wikimedia.org/wikipedia/en/8/8e/Indian_School_Al_Ghubra_logo.png" alt="ISG Logo" class="school-logo" onerror="this.style.display='none'">
+      <div class="logo-circle" title="Indian School Al Ghubra">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/en/8/8e/Indian_School_Al_Ghubra_logo.png"
+          alt="Indian School Al Ghubra Logo"
+          class="school-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <svg style="display:none; width:100%; height:100%;" viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="29" fill="#0b1d3a" stroke="#d97706" stroke-width="2" />
+          <text x="30" y="35" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700" font-family="Inter, sans-serif">ISG</text>
+        </svg>
+      </div>
       <div class="brand-text">
         <h1>Indian School Al Ghubra</h1>
         <p>Main Office Administration Portal</p>
@@ -147,12 +180,12 @@
         const displayTeacher = ticket.teacherName || ticket.teacher || '—';
         const displayLocation = ticket.location || '—';
 
-        const urgencyBadge = ticket.urgency === 'Urgent' 
-          ? `<span class="badge badge-urgent">Urgent</span>` 
+        const urgencyBadge = ticket.urgency === 'Urgent'
+          ? `<span class="badge badge-urgent">Urgent</span>`
           : `<span class="badge badge-nonurgent">Non-Urgent</span>`;
 
-        const statusBadge = ticket.status === 'Resolved' 
-          ? `<span class="badge badge-resolved">Resolved</span>` 
+        const statusBadge = ticket.status === 'Resolved'
+          ? `<span class="badge badge-resolved">Resolved</span>`
           : `<span class="badge badge-pending">Pending</span>`;
 
         tr.innerHTML = `
