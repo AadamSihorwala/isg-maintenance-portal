@@ -99,27 +99,6 @@
       box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
     }
 
-    .urgency-group { display: flex; gap: 15px; margin-top: 6px; }
-    .urgency-option {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 600;
-      background: #f8fafc;
-      transition: all 0.2s;
-      color: #475569;
-    }
-    .urgency-option input { margin-right: 10px; accent-color: #1e3a8a; flex-shrink: 0; }
-    .urgency-option:hover { background: #f1f5f9; }
-    .urgency-option.urgent-style { border-color: #fca5a5; color: #991b1b; }
-    .urgency-option.urgent-style input { accent-color: #dc2626; }
-
     button[type="submit"] {
       width: 100%;
       background: #1e3a8a;
@@ -148,8 +127,6 @@
       .container { margin: 22px auto; padding: 0 14px; }
       .card { padding: 24px 18px; }
       h2 { font-size: 1.28rem; }
-      .urgency-group { gap: 10px; }
-      .urgency-option { padding: 11px 8px; font-size: 0.82rem; }
     }
   </style>
 </head>
@@ -215,20 +192,8 @@
         </div>
 
         <div class="form-group">
-          <label>Urgency Level</label>
-          <div class="urgency-group">
-            <label class="urgency-option">
-              <input type="radio" name="urgency" value="Non-Urgent" id="urgencyNonUrgent" checked> Non-Urgent
-            </label>
-            <label class="urgency-option urgent-style">
-              <input type="radio" name="urgency" value="Urgent"> Urgent
-            </label>
-          </div>
-        </div>
-
-        <div class="form-group">
           <label for="issueDetails">Issue Details / Description</label>
-          <textarea id="issueDetails" rows="4" placeholder="Describe the physical location or problem specifics..."></textarea>
+          <textarea id="issueDetails" rows="4" placeholder="Mention the exact location (such as room number, desk, or wall) and describe the problem specifics..."></textarea>
         </div>
 
         <button type="submit">Submit Request to Office</button>
@@ -266,7 +231,6 @@
         location: locationInfo,
         teacher: `${teacherName} (${locationInfo})`,
         category: document.getElementById('issueCategory').value,
-        urgency: document.querySelector('input[name="urgency"]:checked').value,
         details: document.getElementById('issueDetails').value.trim() || "No additional comments provided.",
         status: "Pending",
         timestamp: Date.now()
@@ -276,7 +240,6 @@
         .then(() => {
           alert("Request successfully submitted to the office!");
           issueForm.reset();
-          document.getElementById('urgencyNonUrgent').checked = true;
         })
         .catch((error) => {
           alert("Error submitting request: " + error.message);
